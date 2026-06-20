@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pastelería Dulce Encanto</title>
+
+    <meta name="description"
+        content="Pastelería Dulce Encanto. Pasteles artesanales, postres, bebidas y pedidos personalizados.">
+
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+
+            --primary: #d63384;
+            --secondary: #ff85a2;
+            --dark: #5a1a35;
+            --light: #fff5f8;
+            --white: #ffffff;
+
+            /* Chat n8n */
+            --chat--color--primary: #d63384;
+            --chat--color--primary-shade-50: #b82b71;
+            --chat--color--primary--shade-100: #9f2462;
+
+            --chat--color--secondary: #ff85a2;
+            --chat--color-secondary-shade-50: #ff6b91;
+
+            --chat--header--background: #5a1a35;
+
+            --chat--window--width: 420px;
+            --chat--window--height: 700px;
+
+            --chat--toggle--size: 70px;
+            --chat--toggle--background: #d63384;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0,0,0,.08);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+                url("https://images.unsplash.com/photo-1551024601-bec78aea704b");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 10%;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            color: var(--dark);
+            font-size: 2.5rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .promo {
+            background: linear-gradient(135deg,#d63384,#ff85a2);
+            color: white;
+            border-radius: 25px;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .promo h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+            gap: 30px;
+        }
+
+        .contact-box {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">🍰 Dulce Encanto</div>
+
+        <div class="menu">
+            <a href="#productos">Productos</a>
+            <a href="#promociones">Promociones</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Pasteles Artesanales para Cada Ocasión</h1>
+
+        <p>
+            Descubre nuestros deliciosos pasteles, postres y bebidas
+            elaborados diariamente con ingredientes frescos y de alta calidad.
+        </p>
+
+        <a href="#productos" class="btn">Ver Catálogo</a>
+    </div>
+</section>
+
+<section id="productos">
+
+    <div class="title">
+        <h2>Nuestros Favoritos</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+            <div class="card-body">
+                <h3>Pastel de Chocolate</h3>
+                <p>Chocolate premium, ganache artesanal y crema de chocolate.</p>
+                <div class="price">Desde $18.99</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad">
+            <div class="card-body">
+                <h3>Pastel Tres Leches</h3>
+                <p>Bizcocho suave bañado en tres leches y crema chantilly.</p>
+                <div class="price">Desde $17.99</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e">
+            <div class="card-body">
+                <h3>Cheesecake</h3>
+                <p>Queso crema y frutos rojos frescos.</p>
+                <div class="price">$4.50</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c">
+            <div class="card-body">
+                <h3>Brownie con Helado</h3>
+                <p>Chocolate semiamargo y helado de vainilla.</p>
+                <div class="price">$4.75</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="promociones">
+
+    <div class="promo">
+        <h2>Promociones Especiales</h2>
+
+        <p>☕ Café + Cheesecake por $5.99</p>
+        <p>🍫 Capuchino + Brownie por $6.50</p>
+        <p>🧁 12 Cupcakes + 2 Frappés por $32.99</p>
+        <p>🎉 10% de descuento en compras superiores a $100</p>
+    </div>
+
+</section>
+
+<section id="contacto">
+
+    <div class="title">
+        <h2>Contáctanos</h2>
+    </div>
+
+    <div class="contact">
+
+        <div class="contact-box">
+            <h3>📞 Teléfono</h3>
+            <p>098-970-8096</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>📱 WhatsApp</h3>
+            <p>098-970-8096</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>📧 Correo</h3>
+            <p>pedidos@dulceencanto.com</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>📍 Dirección</h3>
+            <p>Avenida Principal #123</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>🍰 Pastelería Dulce Encanto</h3>
+    <p>Pasteles artesanales, postres y bebidas.</p>
+</footer>
+
+<script type="module">
+
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+createChat({
+
+    webhookUrl: 'http://localhost:5678/webhook/fc99bff2-2379-4e6c-aee9-681caba1ac50/chat',
+
+    showWelcomeScreen: true,
+
+    loadPreviousSession: true,
+
+    enableStreaming: false,
+
+    initialMessages: [
+        '🍰 ¡Bienvenido a Dulce Encanto!',
+        'Soy tu asistente virtual.',
+        'Puedo ayudarte con productos, precios, ingredientes y pedidos.'
+    ],
+
+    i18n: {
+        en: {
+            title: '🍰 Dulce Encanto',
+            subtitle: 'Asistente Virtual',
+            footer: 'Estamos para ayudarte',
+            getStarted: 'Iniciar Chat',
+            inputPlaceholder: 'Escribe tu consulta...'
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
